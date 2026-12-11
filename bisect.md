@@ -64,6 +64,12 @@ differing lines after each file is split after every `>`. L and S are the line a
 ## Notes
 
 - #3270 and #3202 add CPU without changing the output. #3270 costs 1.59x on small and 1.38x on medium.
+- #3202 is less certain. The table has 1.27x on small and 1.08x on medium. A later rebuild of both commits, run on a
+  machine under heavy load (1-minute load average 14 to 27), gave 1.46x on small (1.55x in a second run) and 1.10x
+  on medium. Its small case renders in about 0.5 s of CPU, so a few percent of noise moves the ratio a lot. Read
+  it as about 1.1x to 1.5x. The same rebuild gave #3270 1.58x on small and 1.38x on medium, and the SVGs of all four
+  pairs were identical after the normalisation below.
+- #3275 also leaves the output unchanged, and costs 1.01x on small and 1.14x on medium.
 - #3229 changes the output but adds no CPU on these inputs. On medium, the L and S path commands fall from 335 and
   220 to 288 and 177.
 

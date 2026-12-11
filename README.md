@@ -95,7 +95,8 @@ First stderr line of each run that did not return ok:
 
 Compare each `v0.11.0` row with the `v0.10.1` row for the same case and configuration. In the default configuration,
 v0.11.0 uses 4.91x the CPU on `small`, 2.71x on `medium` and 2.35x on
-`large`.
+`large`. Wall time grows more, because d2 uses several cores: 6.7x on `small` (0.17 s to 1.14 s), 3.8x on `medium`
+(1.99 s to 7.61 s) and 3.3x on `large` (4.10 s to 13.33 s).
 
 ## What we tried
 
@@ -111,7 +112,8 @@ v0.11.0 uses 4.91x the CPU on `small`, 2.71x on `medium` and 2.35x on
 ## Bisect
 
 [bisect.md](bisect.md) times six merges from the v0.10.1 to v0.11.0 range against their first parents. All six are
-after v0.10.1. Five of the six add CPU on these inputs. #3270 and #3202 add CPU without changing the output.
+after v0.10.1. #3270 adds 1.4x to 1.6x CPU and #3202 about 1.1x to 1.5x, both with identical output. #3208, #3250 and
+#3275 add 1.0x to 1.4x each. #3229 adds none on these inputs.
 
 ## Limits
 
@@ -128,5 +130,4 @@ after v0.10.1. Five of the six add CPU on these inputs. #3270 and #3202 add CPU 
 - `bench.py`: downloads the release binaries, checks them, and times the cases.
 - `cases/`: generated inputs, with `cases/icons/` beside them.
 - `bisect.md`: parent and merge results, the range status, and the rebuild steps.
-- `ISSUE_DRAFT.md`: the draft issue text for d2lang/d2.
 - `.gitignore`: ignores `bin/`, `out/` and `__pycache__/`.
